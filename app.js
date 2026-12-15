@@ -1,6 +1,6 @@
 {
 const T={
-ar:{title:'حاسبة ميداليات المهارات',sub:'أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟',h_hero:'البطل والمهارات',l_hero:'البطل',l_stars:'النجوم',reset:'تصفير',all:'الكل إلى ',h_res:'النتيجة',res_lbl:'ميداليات هذا البطل',
+ar:{title:'حاسبات Top Lords',sub:'المهارات · العتاد · الخبرة · الشظايا · المباني',h_hero:'البطل والمهارات',l_hero:'البطل',l_stars:'النجوم',reset:'تصفير',all:'الكل إلى ',h_res:'النتيجة',res_lbl:'ميداليات هذا البطل',
 tip:'💡 اصرف الميداليات في <b>اليوم الرابع من مبارزة التحالف (الخميس)</b> عشان تاخذ نقاط عليها.',skill:'المهارة ',cur:'الحالي',tgt:'المستهدف',none:'0 (بدون)',
 stars:['0 – 1 نجمة (سقف 1)','2 نجوم (سقف 5)','3 نجوم (سقف 10)','4 نجوم (سقف 20)','5 نجوم (سقف 30)'],
 warn:c=>`النجوم الحالية تسمح بمستوى ${c} فقط — تحتاج نجوم أكثر للوصول للمستهدف.`,ord:'ترتيب الأولوية: ',why:'ليش رقم 1؟ ',
@@ -11,9 +11,9 @@ q1:'كم ميدالية أحتاج لرفع مهارة من 1 إلى 30؟',a1:'�
 q2:'كم مستوى أقدر أوصل بكل عدد نجوم؟',a2:'نجمتين: مستوى 5. ثلاث نجوم: مستوى 10. أربع نجوم: مستوى 20. خمس نجوم: مستوى 30.',
 q3:'متى تنفتح المهارات؟',a3:'المهارة الأولى من البداية، والثانية عند مستوى البطل 5، والثالثة عند مستوى 21. المهارة الرابعة (الإمكانات القصوى) عند مستوى 31 وأربع نجوم ولا تحتاج ميداليات.',
 q4:'متى أفضل وقت أصرف فيه الميداليات؟',a4:'اليوم الرابع من مبارزة التحالف (الخميس)، لأن صرف الميداليات فيه يعطي نقاط مبارزة.',
-foot:'إعداد: Abu hima · تحالف AR7 · أرقام الميداليات من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.',
-doc:'حاسبة ميداليات المهارات Top Lords | Skill Medals Calculator'},
-en:{title:'Skill Medals Calculator',sub:'Top Lords UR heroes · how many medals do your hero\'s skills need?',h_hero:'Hero & skills',l_hero:'Hero',l_stars:'Stars',reset:'Reset',all:'All to ',h_res:'Result',res_lbl:'Medals for this hero',
+foot:'إعداد: Abu hima · تحالف AR7 · الأرقام من بيانات اللاعبين (<bdi>Top Lords HQ</bdi>، <bdi>Top Lords Wiki</bdi>، <bdi>Packsify</bdi>) وليست رسمية؛ تأكد من شاشة اللعبة قبل الصرف.',
+doc:'حاسبات Top Lords | المهارات والعتاد والمباني'},
+en:{title:'Top Lords Calculators',sub:'Skills · Gear · Hero XP · Shards · Buildings',h_hero:'Hero & skills',l_hero:'Hero',l_stars:'Stars',reset:'Reset',all:'All to ',h_res:'Result',res_lbl:'Medals for this hero',
 tip:'💡 Spend your medals on <b>Alliance Duel Day 4 (Thursday)</b> to earn duel points for them.',skill:'Skill ',cur:'Current',tgt:'Target',none:'0 (none)',
 stars:['0–1 star (cap 1)','2 stars (cap 5)','3 stars (cap 10)','4 stars (cap 20)','5 stars (cap 30)'],
 warn:c=>`These stars only allow level ${c} — you need more stars to reach the target.`,ord:'Upgrade priority: ',why:'Why #1? ',
@@ -24,8 +24,8 @@ q1:'How many medals to take a skill from 1 to 30?',a1:'One skill costs 635,300 m
 q2:'What level can I reach with each star count?',a2:'2 stars: level 5. 3 stars: level 10. 4 stars: level 20. 5 stars: level 30.',
 q3:'When do skills unlock?',a3:'Skill 1 from the start, skill 2 at hero level 5, skill 3 at level 21. Skill 4 (Ultimate Potential) needs level 31 and 4 stars and costs no medals.',
 q4:'When is the best time to spend medals?',a4:'Alliance Duel Day 4 (Thursday), because spending medals that day earns duel points.',
-foot:'Made by Abu hima · AR7 alliance · Medal numbers are player-sourced (Top Lords HQ & Packsify, v1.0.41), not official — check the in-game skill screen before spending. English skill names are translations.',
-doc:'Top Lords Skill Medals Calculator | حاسبة ميداليات المهارات'}};
+foot:'Made by Abu hima · AR7 alliance · Numbers are player-sourced (Top Lords HQ, Top Lords Wiki & Packsify), not official — check the in-game screen before spending. English skill names are translations.',
+doc:'Top Lords Calculators | Skills, Gear, Buildings'}};
 
 /* hero: [ar, en, faction, spriteRow, skills(priority order): [type, nameAr, descAr, nameEn, descEn], whyAr, whyEn] */
 const N='ضرب عادي على هدف واحد',NE='Normal hit on one target';
@@ -82,6 +82,7 @@ function render(){
   $('hero').value=hv;$('stars').value=sv;
   $('L-ar').setAttribute('aria-pressed',L==='ar');$('L-en').setAttribute('aria-pressed',L==='en');
   rows(keep);calc();
+  if(window.TL_onLang)window.TL_onLang(L);
 }
 function calc(){
   const t=T[L],cap=caps[$('stars').value];let tot=0,w='';

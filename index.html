@@ -5,9 +5,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حاسبة ميداليات المهارات Top Lords | Skill Medals Calculator</title>
-<meta name="description" content="حاسبة مجانية لميداليات مهارات أبطال UR في لعبة Top Lords (توب لوردز) بالعربي والإنجليزي. Free Top Lords skill medals calculator for UR heroes in Arabic and English: pick a hero, stars and skill levels to see the medals you need.">
-<meta name="keywords" content="Top Lords, توب لوردز, skill medals calculator, حاسبة ميداليات المهارات, hero skills, مهارات الأبطال, UR heroes, Cleopatra, Ragnar, Frederick, كليوباترا, راغنار">
+<title>حاسبات Top Lords | المهارات والعتاد والمباني</title>
+<meta name="description" content="حاسبات مجانية للعبة Top Lords (توب لوردز) بالعربي والإنجليزي: ميداليات المهارات، تحسين العتاد، خبرة الأبطال، الشظايا والنجوم، وتطوير المباني. Free Top Lords calculators: skill medals, gear, hero XP, shards and buildings.">
+<meta name="keywords" content="Top Lords, توب لوردز, Top Lords calculator, حاسبة توب لوردز, building calculator, gear calculator, skill medals calculator, حاسبة ميداليات المهارات, hero skills, مهارات الأبطال, UR heroes, Cleopatra, Ragnar, Frederick, كليوباترا, راغنار">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f6e6c4">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="حاسبة ميداليات المهارات – Top Lords Skill Medals Calculator">
-<meta property="og:description" content="اعرف كم ميدالية تحتاج لمهارات أبطالك · Find how many skill medals your heroes need.">
+<meta property="og:title" content="حاسبات Top Lords – Top Lords Calculators">
+<meta property="og:description" content="المهارات والعتاد وخبرة الأبطال والشظايا والمباني · Skills, gear, hero XP, shards and buildings.">
 <meta property="og:image" content="https://abuhima-tl.github.io/toplords-calc/og.png">
 <meta property="og:url" content="https://abuhima-tl.github.io/toplords-calc/">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,10 +52,33 @@ header p{margin:4px 0 0;color:#7a5a2a}
 </style>
 <header><div class="wrap">
   <div class="crest"><img class="medal" src="ar7-logo.png" alt="AR7 alliance emblem" width="72" height="68"><b lang="en">AR7</b></div>
-  <div class="tt"><span class="ally" lang="en" dir="ltr">AR7 · Arabs</span><h1 data-i="title">حاسبة ميداليات المهارات</h1><p data-i="sub">أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
+  <div class="tt"><h1 data-i="title">حاسبات Top Lords</h1><p data-i="sub">المهارات · العتاد · الخبرة · الشظايا · المباني</p></div>
   <div class="lang" role="group" aria-label="Language / اللغة"><button id="L-ar" lang="ar">عربي</button><button id="L-en" lang="en">EN</button></div>
 </div></header>
 
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:#fbf7efee;backdrop-filter:blur(4px);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid #d6c8aa;background:#fff;font-weight:800;color:#7a5a2a;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid #d6c8aa;border-radius:10px;background:#fffdf8;font:inherit;font-size:16px}
+.out{display:grid;gap:8px;margin-top:8px}
+.kv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;justify-content:space-between;background:#fffcf5;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kv span{font-weight:700;color:var(--mute)}.kv b{font-size:22px;color:#6b4206;font-weight:800}.kv small{width:100%;text-align:end;color:var(--mute)}
+.chk{display:flex;gap:8px;align-items:center;font-size:16px;color:var(--ink);min-height:44px}.chk input{width:22px;height:22px}
+.stage{border:1px solid var(--line);border-radius:12px;background:#fffcf5;padding:8px 12px;margin-bottom:8px}
+.stage summary{cursor:pointer;min-height:32px;font-size:16px;color:var(--blue)}
+.sbtn{display:flex;gap:8px;margin:8px 0}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.panel>main{padding-top:16px}
+#p-gear,#p-xp,#p-shards,#p-res,#p-bld{padding-block:16px 10px}
+.src{font-size:13px;color:var(--mute)}
+.rq{width:100%;border-collapse:collapse;font-size:15px}.rq th{background:#f6e6c4;color:#6b4206;padding:8px;text-align:start}.rq td{padding:8px;border-bottom:1px solid var(--line)}.rq tr:nth-child(even) td{background:#fffcf5}.rq td:first-child{white-space:nowrap;width:1%}
+@media(max-width:820px){#p-res .grid>section:last-child{order:-1}}
+</style>
+<nav class="tabs" aria-label="Calculators"><div class="wrap" id="tabs" role="tablist"></div></nav>
+<div id="p-skills" class="panel" role="tabpanel">
 <style>
 main{padding-block:20px 10px}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
@@ -124,7 +147,7 @@ select:focus,button:focus-visible{outline:3px solid #e5b647;outline-offset:1px}
 .faq{margin-block:8px 18px}.faq h2{font-size:20px;color:var(--gold);margin-bottom:8px}
 .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}
 .faq summary{font-weight:700;cursor:pointer;min-height:28px}.faq p{margin:8px 0 0;color:#3b4148}
-footer{color:var(--mute);font-size:13px;padding:10px 0 28px}
+footer{color:var(--mute);font-size:13px;padding:10px 16px 6px}
 </style>
 <section class="wrap faq" id="faq">
   <div class="rules"><h2 data-i="rules_h" style="font-size:18px">قواعد الترتيب</h2><ul id="rules"></ul></div>
@@ -135,8 +158,15 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 28px}
   <details><summary data-i="q4">متى أفضل وقت أصرف فيه الميداليات؟</summary><p data-i="a4">اليوم الرابع من مبارزة التحالف (الخميس)، لأن صرف الميداليات فيه يعطي نقاط مبارزة.</p></details>
   <details lang="en" dir="ltr"><summary>English: How many skill medals do I need from level 1 to 30?</summary><p>One skill costs 635,300 medals; all three skills of one UR hero cost 1,905,900. Star caps: 2★ = level 5, 3★ = 10, 4★ = 20, 5★ = 30.</p></details>
 </section>
+</div>
+<div class="wrap panel" id="p-gear" role="tabpanel" hidden></div>
+<div class="wrap panel" id="p-xp" role="tabpanel" hidden></div>
+<div class="wrap panel" id="p-shards" role="tabpanel" hidden></div>
+<div class="wrap panel" id="p-bld" role="tabpanel" hidden></div>
 <footer class="wrap" data-i="foot">إعداد: Abu hima · تحالف AR7 · الأرقام من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.</footer>
+<p class="wrap src" id="src" style="margin:0 auto;padding-bottom:28px"></p>
 
-<script src="app.js?v=11"></script>
+<script src="calc.js?v=4"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
