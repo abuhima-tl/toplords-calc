@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة ميداليات المهارات Top Lords | توب لوردز</title>
+<meta name="description" content="حاسبة عربية مجانية لميداليات مهارات أبطال UR في لعبة Top Lords (توب لوردز): اختر البطل والنجوم ومستوى كل مهارة واعرف كم ميدالية تحتاج، مع ترتيب أولوية المهارات لكل بطل.">
+<meta name="keywords" content="Top Lords, توب لوردز, حاسبة, ميداليات المهارات, مهارات الأبطال, أبطال UR, كليوباترا, راغنار, فريدريك, الكشاف, الفيلق, القبيلة">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f6e6c4">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="حاسبة ميداليات المهارات – Top Lords">
+<meta property="og:description" content="اعرف كم ميدالية تحتاج لتطوير مهارات أبطالك في توب لوردز.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة ميداليات المهارات – Top Lords","applicationCategory":"GameApplication","inLanguage":"ar","operatingSystem":"Any","description":"حاسبة ميداليات مهارات أبطال UR في لعبة Top Lords","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","name":"Abu Hima"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf7ef;--card:#ffffff;--ink:#22262b;--mute:#66707a;--gold:#b47a12;--gold2:#f3e2bd;--line:#e7dcc6;--blue:#2c4f86;--red:#c4472b;--green:#3f8a4b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(180deg,#fff6e2,#f6e6c4);border-bottom:3px solid #e2c27f}
+header .wrap{padding-block:22px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:clamp(26px,4.5vw,40px);font-weight:800;color:#6b4206}
+header p{margin:4px 0 0;color:#7a5a2a}
+.medal{width:64px;height:64px;flex:none}
+</style>
+<header><div class="wrap">
+  <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 2h10l4 18h-10z" fill="#2c4f86"/><path d="M44 2H34l-4 18h10z" fill="#c4472b"/><circle cx="32" cy="40" r="20" fill="#e5b647" stroke="#9a6a10" stroke-width="3"/><circle cx="32" cy="40" r="13" fill="none" stroke="#9a6a10" stroke-width="2"/><path d="M32 30l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7-5.2-4.8 7-.8z" fill="#fff6d8"/></svg>
+  <div><h1>حاسبة ميداليات المهارات</h1><p>أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
+</div></header>
+
+<style>
+main{padding-block:20px 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:20px;color:var(--gold);margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:4px}
+select,input[type=number]{width:100%;min-height:44px;padding:8px 10px;border:1px solid #d6c8aa;border-radius:10px;background:#fffdf8;font-size:16px;color:var(--ink)}
+select:focus,input:focus,button:focus-visible{outline:3px solid #e5b647;outline-offset:1px}
+.row2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.skills{display:grid;gap:10px}
+.sk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fffcf5}
+.sk .nm{font-weight:800;color:var(--blue);align-self:center}
+.sk .nm small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.sk .cost{font-weight:800;text-align:center;align-self:center;font-size:17px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #d6c8aa;background:#fff;cursor:pointer;font-weight:700;color:var(--ink)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn.ghost{background:transparent}
+.warn{color:var(--red);font-size:14px;margin-top:6px;min-height:1.2em}
+.hint{background:#eef3fb;border-inline-start:5px solid var(--blue);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
+</style>
+<main class="wrap">
+<div class="grid">
+
+<section class="card">
+  <h2>البطل والمهارات</h2>
+  <div class="row2">
+    <div><label for="hero">البطل</label><select id="hero"></select></div>
+    <div><label for="stars">النجوم</label>
+      <select id="stars"><option value="1">0 – 1 نجمة (سقف 1)</option><option value="2">2 نجوم (سقف 5)</option><option value="3">3 نجوم (سقف 10)</option><option value="4">4 نجوم (سقف 20)</option><option value="5" selected>5 نجوم (سقف 30)</option></select>
+    </div>
+  </div>
+  <div class="skills" id="skills"></div>
+  <div class="warn" id="warn"></div>
+  <div class="presets">
+    <button class="btn ghost" data-t="10">الكل إلى 10</button>
+    <button class="btn ghost" data-t="20">الكل إلى 20</button>
+    <button class="btn ghost" data-t="30">الكل إلى 30</button>
+    <button class="btn ghost" id="reset">تصفير</button>
+  </div>
+  <div class="hint" id="order"></div>
+</section>
+
+<style>
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;color:#6b4206;line-height:1.05}
+.sub{color:var(--mute);font-size:14px}
+.x{min-width:44px;min-height:44px;border:0;background:none;color:var(--red);font-size:20px;cursor:pointer}
+.ok{color:var(--green)}.no{color:var(--red)}
+</style>
+<section class="card">
+  <h2>النتيجة</h2>
+  <div class="sub">ميداليات هذا البطل</div>
+  <div class="big" id="total">0</div>
+  <p class="sub">💡 اصرف الميداليات في <b>اليوم الرابع من مبارزة التحالف (الخميس)</b> عشان تاخذ نقاط عليها.</p>
+</section>
+
+</div>
+</main>
+
+<style>
+footer{color:var(--mute);font-size:13px;padding:10px 0 28px}
+</style>
+
+<style>.faq{margin-block:8px 18px}.faq h2{font-size:20px;color:var(--gold);margin-bottom:8px}.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:8px}.faq summary{font-weight:700;cursor:pointer;min-height:28px}.faq p{margin:8px 0 0;color:#3b4148}</style>
+<section class="wrap faq">
+  <h2>أسئلة شائعة عن مهارات الأبطال</h2>
+  <details><summary>كم ميدالية أحتاج لرفع مهارة من 1 إلى 30؟</summary><p>المهارة الواحدة تحتاج 635,300 ميدالية، والمهارات الثلاث لبطل واحد تحتاج 1,905,900 ميدالية.</p></details>
+  <details><summary>كم مستوى أقدر أوصل بكل عدد نجوم؟</summary><p>نجمتين: مستوى 5. ثلاث نجوم: مستوى 10. أربع نجوم: مستوى 20. خمس نجوم: مستوى 30.</p></details>
+  <details><summary>متى تنفتح المهارات؟</summary><p>المهارة الأولى من البداية، والثانية عند مستوى البطل 5، والثالثة عند مستوى 21. المهارة الرابعة (الإمكانات القصوى) عند مستوى 31 وأربع نجوم ولا تحتاج ميداليات.</p></details>
+  <details><summary>متى أفضل وقت أصرف فيه الميداليات؟</summary><p>اليوم الرابع من مبارزة التحالف (الخميس)، لأن صرف الميداليات فيه يعطي نقاط مبارزة.</p></details>
+</section>
+<footer class="wrap">إعداد: Abu Hima · تحالف AR7 · الأرقام من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.</footer>
+
+<script>
+{
+const step=[0,0,400,600,800,1000,2000,2500,3000,4000,5000,10000,11000,12000,13000,14000,15000,16000,17000,18000,20000,40000,42000,44000,46000,48000,50000,50000,50000,50000,50000];
+const cum=[0];for(let i=1;i<=30;i++)cum[i]=cum[i-1]+step[i];
+const caps={1:1,2:5,3:10,4:20,5:30};
+const F={k:'الكشاف',l:'الفيلق',q:'القبيلة'};
+const heroes=[
+ ['كليوباترا','k','321'],['ألكسندر نيفسكي','k','321'],['إدوارد','k','213'],['صلاح الدين','k','213','123'],['يي سون سين','k','213','123'],
+ ['فريدريك الأول','l','321'],['هارالد الثالث','l','321'],['حنبعل برقا','l','213'],['هوا مولان','l','213','123'],['بوديكا','l','213','123'],
+ ['راغنار','q','321'],['سانادا يوكيمورا','q','321'],['شارل مارتل','q','231'],['جان دارك','q','213'],['أتيلا','q','213','123']
+];
+const fmt=n=>n.toLocaleString('en-US');
+const $=id=>document.getElementById(id);
+const hero=$('hero'),stars=$('stars');
+hero.innerHTML=heroes.map((h,i)=>`<option value="${i}">${h[0]} — ${F[h[1]]}</option>`).join('');
+const opts=(max,sel)=>Array.from({length:max+1},(_,i)=>i).map(v=>`<option value="${v}"${v===sel?' selected':''}>${v===0?'0 (بدون)':v}</option>`).join('');
+$('skills').innerHTML=[1,2,3].map(n=>`<div class="sk"><div class="nm">المهارة ${n}<small>${n===1?'هجوم أساسي غالباً':n===2?'نشطة غالباً':'سلبية غالباً'}</small></div>
+<div><label for="c${n}">الحالي</label><select id="c${n}">${opts(30,0)}</select></div>
+<div><label for="t${n}">المستهدف</label><select id="t${n}">${opts(30,0)}</select></div>
+<div class="cost" id="k${n}">0</div></div>`).join('');
+function calc(){
+  const cap=caps[stars.value];let tot=0,w='';
+  for(const n of [1,2,3]){
+    const c=+$('c'+n).value,t=+$('t'+n).value;
+    let need=t>c?cum[t]-cum[c]:0;tot+=need;
+    $('k'+n).textContent=fmt(need);
+    if(t>cap)w=`النجوم الحالية تسمح بمستوى ${cap} فقط — تحتاج نجوم أكثر للوصول للمستهدف.`;
+  }
+  $('warn').textContent=w;$('total').textContent=fmt(tot);
+  const h=heroes[hero.value];
+  const o=s=>s.split('').join(' ثم ');
+  $('order').innerHTML=`<b>ترتيب الأولوية لـ${h[0]}:</b> PvP: المهارة ${o(h[2])}${h[3]?` · الزعماء: المهارة ${o(h[3])}`:''}`;
+  return tot;
+}
+document.addEventListener('change',e=>{if(e.target.matches('select'))calc()});
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{for(const n of [1,2,3])$('t'+n).value=b.dataset.t;calc()}));
+$('reset').addEventListener('click',()=>{for(const n of [1,2,3]){$('c'+n).value=0;$('t'+n).value=0}calc()});
+calc();
+}
+</script>
+</body>
+</html>
