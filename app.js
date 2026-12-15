@@ -72,7 +72,7 @@ function order(){
   $('order').innerHTML=`<b>${t.ord}${nm}</b><div class="plist">`+h[4].map((s,i)=>`<div class="pi${i?'':' first'}">${ico(h,i)}<div><span class="rk r${i+1}">${i+1}</span> <b>${L==='ar'?s[1]:s[3]}</b><span class="tp ${TC[s[0]]}">${t.types[s[0]]}</span><p>${L==='ar'?s[2]:s[4]}</p></div></div>`).join('')+`</div><div class="why"><b>${t.why}</b>${L==='ar'?h[5]:h[6]}</div>`;
 }
 function render(){
-  const t=T[L],keep=$('c1')?[1,2,3].map(n=>[$('c'+n).value,$('t'+n).value]):null,hv=$('hero').value||0,sv=$('stars').value||5;
+  const t=T[L],keep=$('c1')?[1,2,3].map(n=>[$('c'+n).value,$('t'+n).value]):null,hv=$('hero').value||0,sv=$('stars').value||1;
   document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t.doc;
   document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.innerHTML=v});
   document.querySelectorAll('[data-t]').forEach(b=>b.textContent=t.all+b.dataset.t);

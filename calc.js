@@ -22,7 +22,7 @@ ar:{tabs:['المهارات','العتاد','خبرة الأبطال','الشظ�
  r_disc:'تخفيض التكاليف % (العالِم الخبير، حتى 5)',r_speed:'سرعة البحث % (مكافأتك الإجمالية)',
  r_st:s=>s?`المرحلة ${s}`:'مبارزة التحالفات',r_done:'تم',r_reset:'تصفير',wood:'خشب',food:'طعام',medals:'أوسمة الشرف',time:'الوقت',tower:'برج العالِم I المطلوب',
  r_left:'المتبقي',r_note:'التخفيض لا يشمل أوسمة الشرف. المبارزة تحتاج أوسمة فقط، والمكافأة الفائقة تفتح شجرة الحرس الملكي.',
- b_h:'تطوير المباني',b_req:'متطلبات كل مستوى',b_lv:'المستوى',b_rq:'يحتاج',b_other:(n)=>`كل مستوى في ${n} يحتاج القلعة بنفس المستوى الجديد (مثلاً: رفع ${n} إلى 20 يحتاج القلعة 20). حصن التحالف وبرج العالِم يحتاجون القلعة 4 من البداية.`,b_b:'المبنى',b_speed:'سرعة البناء % (مكافأتك الإجمالية)',
+ b_h:'تطوير المباني',b_req:'متطلبات تطوير القلعة لكل مستوى',b_lv:'المستوى',b_rq:'يحتاج',b_other:(n)=>`كل مستوى في ${n} يحتاج القلعة بنفس المستوى الجديد (مثلاً: رفع ${n} إلى 20 يحتاج القلعة 20). حصن التحالف وبرج العالِم يحتاجون القلعة 4 من البداية.`,b_b:'المبنى',b_speed:'سرعة البناء % (مكافأتك الإجمالية)',
  b_note:'استخدم مسرّعات البناء يوم الثلاثاء (اليوم الثاني من المبارزة).',
  src:'المصدر: <bdi>Top Lords HQ</bdi> (بيانات <bdi>Top Lords Wiki</bdi>، <bdi>Top Lords Intel</bdi>). الأرقام تقريبية وغير رسمية.'},
 en:{tabs:['Skills','Gear','Hero XP','Shards & Stars','Buildings'],
@@ -41,7 +41,7 @@ en:{tabs:['Skills','Gear','Hero XP','Shards & Stars','Buildings'],
  r_disc:'Cost reduction % (Expert Scholar, up to 5)',r_speed:'Research speed % (your total bonus)',
  r_st:s=>s?`Stage ${s}`:'Alliance Duel',r_done:'Done',r_reset:'Reset',wood:'Wood',food:'Food',medals:'Honor medals',time:'Time',tower:'Scholar Tower I needed',
  r_left:'Remaining',r_note:'The reduction does not apply to honor medals. The Duel tree costs medals only; Super Reward unlocks the Royal Guard tree.',
- b_h:'Building upgrades',b_req:'Requirements per level',b_lv:'Level',b_rq:'Needs',b_other:(n)=>`Each ${n} level needs the Castle at the same new level (e.g. ${n} to 20 needs Castle 20). Alliance Keep and Scholar Tower need Castle 4 from the start.`,b_b:'Building',b_speed:'Build speed % (your total bonus)',
+ b_h:'Building upgrades',b_req:'Castle requirements per level',b_lv:'Level',b_rq:'Needs',b_other:(n)=>`Each ${n} level needs the Castle at the same new level (e.g. ${n} to 20 needs Castle 20). Alliance Keep and Scholar Tower need Castle 4 from the start.`,b_b:'Building',b_speed:'Build speed % (your total bonus)',
  b_note:'Use building speed-ups on Tuesday (duel day 2).',
  src:'Source: Top Lords HQ (Top Lords Wiki & Top Lords Intel data). Approximate, not official.'}};
 const short=n=>{const t=C[L];if(n>=1e9)return (n/1e9).toFixed(2).replace(/\.?0+$/,'')+' '+t.bil;if(n>=1e6)return (n/1e6).toFixed(2).replace(/\.?0+$/,'')+' '+t.mil;return fmt(n)};
@@ -54,7 +54,7 @@ const num=(id,lbl,v,max)=>`<div><label for="${id}">${lbl}</label><input id="${id
 const st={};const keep=id=>{const e=$(id);return e?e.value:undefined};
 /* ---------- GEAR ---------- */
 function gear(){const t=C[L],r=keep('g_r')||'UR',mx=D.gear[r][0].length;
- let c=+(keep('g_c')||0),g=+(keep('g_t')||mx);if(c>mx)c=0;if(g>mx)g=mx;
+ let c=+(keep('g_c')||0),g=+(keep('g_t')||0);if(c>mx)c=0;if(g>mx)g=mx;
  $('p-gear').innerHTML=`<div class="grid"><section class="card"><h2>${t.g_h}</h2>
  <div class="row3">${sel('g_r',t.g_rar,opts(['SR','SSR','UR'].map(k=>[k,t.g_rars[k]]),r))}${sel('g_n',t.pcs,opts(range(1,8).map(i=>[i,i]),keep('g_n')||1))}</div>
  <div class="row2">${sel('g_c',t.cur,opts(range(0,mx).map(i=>[i,i]),c))}${sel('g_t',t.tgt,opts(range(0,mx).map(i=>[i,i]),g))}</div>
@@ -72,14 +72,14 @@ function gearCalc(){const t=C[L],r=$('g_r').value,n=+$('g_n').value,c=+$('g_c').
 /* ---------- HERO XP ---------- */
 function xp(){const t=C[L],mx=D.exp.length+1;
  $('p-xp').innerHTML=`<div class="grid"><section class="card"><h2>${t.x_h}</h2>
- <div class="row3">${sel('x_c',t.x_cur,opts(range(1,mx).map(i=>[i,i]),keep('x_c')||1))}${sel('x_t',t.x_tgt,opts(range(1,mx).map(i=>[i,i]),keep('x_t')||60))}${sel('x_n',t.x_n,opts(range(1,5).map(i=>[i,i]),keep('x_n')||1))}</div>
+ <div class="row3">${sel('x_c',t.x_cur,opts(range(1,mx).map(i=>[i,i]),keep('x_c')||1))}${sel('x_t',t.x_tgt,opts(range(1,mx).map(i=>[i,i]),keep('x_t')||1))}${sel('x_n',t.x_n,opts(range(1,5).map(i=>[i,i]),keep('x_n')||1))}</div>
  <p class="hint">${t.x_note}</p></section>
  <section class="card"><h2>${t.res}</h2><div class="sub">${t.x_res}</div><div class="big" id="x_big">0</div><div class="sub" id="x_short"></div></section></div>`;xpCalc()}
 function xpCalc(){const c=+$('x_c').value,g=+$('x_t').value,n=+$('x_n').value;let s=0;for(let i=c;i<g;i++)s+=D.exp[i-1];s*=n;$('x_big').textContent=fmt(s);$('x_short').textContent=s>=1e6?short(s):''}
 /* ---------- SHARDS ---------- */
 function shards(){const t=C[L];
  $('p-shards').innerHTML=`<div class="grid"><section class="card"><h2>${t.s_h}</h2>
- <div class="row2">${sel('s_c',t.s_cur,opts(range(0,25).map(i=>[i,t.step(Math.floor(i/5),i%5)]),keep('s_c')||0))}${sel('s_t',t.s_tgt,opts(range(0,25).map(i=>[i,t.step(Math.floor(i/5),i%5)]),keep('s_t')||25))}</div>
+ <div class="row2">${sel('s_c',t.s_cur,opts(range(0,25).map(i=>[i,t.step(Math.floor(i/5),i%5)]),keep('s_c')||0))}${sel('s_t',t.s_tgt,opts(range(0,25).map(i=>[i,t.step(Math.floor(i/5),i%5)]),keep('s_t')||0))}</div>
  <p class="hint">${t.s_note}</p></section>
  <section class="card"><h2>${t.res}</h2><div class="sub">${t.s_res}</div><div class="big" id="s_big">0</div><div id="s_tbl"></div></section></div>`;shCalc()}
 function shCalc(){const t=C[L],c=+$('s_c').value,g=+$('s_t').value;const a=D.sh;let s=0;const per=[0,0,0,0,0];
@@ -103,19 +103,20 @@ function resCalc(){const t=C[L],dc=Math.min(5,n0($('r_disc').value))/100,sp=n0($
  out([[t.coins,s[0]*(1-dc)],[t.wood,s[1]*(1-dc)],[t.food,s[1]*(1-dc)],[t.medals,s[2]],[t.time,s[3],s[3]?dur(s[3]/(1+sp)):''],[t.tower,tw,tw?(tw0===tw?String(tw):L==='ar'?`من ${tw0} إلى ${tw}`:tw0+' → '+tw):'']],'r_out')}
 function resPreset(p){const maxStage=p===0?-1:p===9?8:p-1;D.res.forEach((r,i)=>{st.rl[i]=r[1]<=maxStage?r[4].length:0});research()}
 /* ---------- BUILDINGS ---------- */
-function bld(){const t=C[L],b=+(keep('b_b')||0),mx=D.bld[b][3].length+1;let c=+(keep('b_c')||1),g=+(keep('b_t')||mx);if(c>mx)c=1;if(g>mx)g=mx;
+function bld(){const t=C[L],b=+(keep('b_b')||0),mx=D.bld[b][3].length+1;let c=+(keep('b_c')||1),g=+(keep('b_t')||1);if(c>mx)c=1;if(g>mx)g=mx;
  $('p-bld').innerHTML=`<div class="grid"><section class="card"><h2>${t.b_h}</h2>
  <div class="row3">${sel('b_b',t.b_b,opts(D.bld.map((x,i)=>[i,L==='ar'?x[1]:x[2]]),b))}${sel('b_c',t.cur,opts(range(1,mx).map(i=>[i,i]),c))}${sel('b_t',t.tgt,opts(range(1,mx).map(i=>[i,i]),g))}</div>
  <div class="row3">${num('b_speed',t.b_speed,keep('b_speed')||0,1000)}</div>
  <p class="hint">${t.b_note}</p></section>
- <section class="card"><h2>${t.res}</h2><div id="b_out" class="out"></div><h2 style="margin-top:18px">${t.b_req}</h2><div id="b_req"></div></section></div>`;bCalc()}
+ <section class="card"><h2>${t.res}</h2><div id="b_out" class="out"></div><div id="b_req"></div></section></div>${castleReq()}`;bCalc()}
 function bCalc(){const t=C[L],b=D.bld[+$('b_b').value][3],c=+$('b_c').value,g=+$('b_t').value,sp=n0($('b_speed').value)/100;const s=[0,0,0,0];
  for(let i=c-1;i<g-1;i++)b[i].forEach((v,j)=>s[j]+=v);
  out([[t.wood,s[0]],[t.food,s[1]],[t.coins,s[2]],[t.time,s[3],s[3]?dur(s[3]/(1+sp)):'']],'b_out')
- const bi=+$('b_b').value,nm=k=>{const x=D.bld.find(y=>y[0]===k);return x?(L==='ar'?x[1]:x[2]):k};
- if(D.bld[bi][0]!=='castle'){$('b_req').innerHTML=`<p class="hint">${t.b_other(nm(D.bld[bi][0]))}</p>`;return}
- let rows='';for(let i=c-1;i<g-1;i++)rows+=`<tr><td><b>${L==='ar'?`من ${i+1} إلى ${i+2}`:`${i+1} → ${i+2}`}</b></td><td>${CR[i].map(([k,v])=>`<bdi>${nm(k)}</bdi> <b>${v}</b>`).join(L==='ar'?' + ':' + ')}</td></tr>`;
- $('b_req').innerHTML=rows?`<table class="rq"><thead><tr><th>${t.b_lv}</th><th>${t.b_rq}</th></tr></thead><tbody>${rows}</tbody></table>`:'';}
+ const bi=+$('b_b').value;
+ $('b_req').innerHTML=D.bld[bi][0]==='castle'?'':`<p class="hint">${t.b_other(bnm(D.bld[bi][0]))}</p>`;}
+function bnm(k){const x=D.bld.find(y=>y[0]===k);return x?(L==='ar'?x[1]:x[2]):k}
+function castleReq(){const t=C[L];let rows='';for(let i=0;i<CR.length;i++)rows+=`<tr><td><b>${L==='ar'?`من ${i+1} إلى ${i+2}`:`${i+1} → ${i+2}`}</b></td><td>${CR[i].map(([k,v])=>`<bdi>${bnm(k)}</bdi> <b>${v}</b>`).join(' + ')}</td></tr>`;
+ return `<section class="card" style="margin-top:18px"><h2>${t.b_req}</h2><table class="rq"><thead><tr><th>${t.b_lv}</th><th>${t.b_rq}</th></tr></thead><tbody>${rows}</tbody></table></section>`}
 /* ---------- TABS ---------- */
 const P=['p-skills','p-gear','p-xp','p-shards','p-bld'],R={1:gear,2:xp,3:shards,4:bld},NT=P.length;let cur=0;
 try{cur=+localStorage.getItem('tl_tab')||0}catch(e){}if(!(cur>=0&&cur<NT))cur=0;
