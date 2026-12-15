@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://abuhima-tl.github.io/toplords-calc/sitemap.xml
