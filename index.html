@@ -74,6 +74,22 @@ select:focus,button:focus-visible{outline:3px solid #e5b647;outline-offset:1px}
 @media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sk .nm{grid-column:1/-1}.sk .cost{grid-column:1/-1;text-align:start}}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
 .btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #d6c8aa;background:transparent;cursor:pointer;font-weight:700;color:var(--ink)}
+.sk{grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr)}
+.sk .nm{display:flex;gap:8px;align-items:center}
+.ico{width:44px;height:44px;flex:none;border-radius:9px;background:#24324a url(skills.jpg) no-repeat;background-size:132px 660px;box-shadow:0 1px 3px #0003}
+.ico.none{background:#e9e0cd}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:13px;font-weight:800;flex:none}
+.r1{background:#f2c230;color:#3a2a00}.r2{background:#dfe3ea;color:#2b3440}.r3{background:#e7a46a;color:#3a1e00}
+.tp{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:0 6px;color:#fff;vertical-align:middle;margin-inline-start:4px}
+.tc{background:#d0662d}.tps{background:#3b6fd1}.ta{background:#8a7c62}
+.plist{display:grid;gap:8px;margin-top:8px}
+.pi{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #d9e2f1;border-radius:10px;padding:8px}
+.pi.first{border-color:#e2c27f;background:#fffaf0}
+.pi b{font-size:15px}.pi p{margin:2px 0 0;font-size:14px;color:#3b4148}
+.why{margin-top:8px;background:#fff6dd;border-inline-start:4px solid #e2b13c;border-radius:8px;padding:8px 10px;font-size:14px}
+.rules{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+.rules ul{margin:6px 0 0;padding-inline-start:20px}.rules li{margin-bottom:4px}
+@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .warn{color:var(--red);font-size:14px;margin-top:6px;min-height:1.2em}
 .hint{background:#eef3fb;border-inline-start:5px solid var(--blue);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:12px}
 .big{font-size:clamp(34px,6vw,52px);font-weight:800;color:#6b4206;line-height:1.05}
@@ -111,6 +127,7 @@ select:focus,button:focus-visible{outline:3px solid #e5b647;outline-offset:1px}
 footer{color:var(--mute);font-size:13px;padding:10px 0 28px}
 </style>
 <section class="wrap faq" id="faq">
+  <div class="rules"><h2 data-i="rules_h" style="font-size:18px">قواعد الترتيب</h2><ul id="rules"></ul></div>
   <h2 data-i="faq_h">أسئلة شائعة عن مهارات الأبطال</h2>
   <details><summary data-i="q1">كم ميدالية أحتاج لرفع مهارة من 1 إلى 30؟</summary><p data-i="a1">المهارة الواحدة تحتاج 635,300 ميدالية، والمهارات الثلاث لبطل واحد تحتاج 1,905,900 ميدالية.</p></details>
   <details><summary data-i="q2">كم مستوى أقدر أوصل بكل عدد نجوم؟</summary><p data-i="a2">نجمتين: مستوى 5. ثلاث نجوم: مستوى 10. أربع نجوم: مستوى 20. خمس نجوم: مستوى 30.</p></details>
@@ -118,7 +135,7 @@ footer{color:var(--mute);font-size:13px;padding:10px 0 28px}
   <details><summary data-i="q4">متى أفضل وقت أصرف فيه الميداليات؟</summary><p data-i="a4">اليوم الرابع من مبارزة التحالف (الخميس)، لأن صرف الميداليات فيه يعطي نقاط مبارزة.</p></details>
   <details lang="en" dir="ltr"><summary>English: How many skill medals do I need from level 1 to 30?</summary><p>One skill costs 635,300 medals; all three skills of one UR hero cost 1,905,900. Star caps: 2★ = level 5, 3★ = 10, 4★ = 20, 5★ = 30.</p></details>
 </section>
-<footer class="wrap" data-i="foot">إعداد: Abu Hima · تحالف AR7 · الأرقام من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.</footer>
+<footer class="wrap" data-i="foot">إعداد: GRIMR &amp; Abu hima · تحالف AR7 · الأرقام من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.</footer>
 
 <script src="app.js"></script>
 </body>
