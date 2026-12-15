@@ -11,7 +11,7 @@ q1:'كم ميدالية أحتاج لرفع مهارة من 1 إلى 30؟',a1:'�
 q2:'كم مستوى أقدر أوصل بكل عدد نجوم؟',a2:'نجمتين: مستوى 5. ثلاث نجوم: مستوى 10. أربع نجوم: مستوى 20. خمس نجوم: مستوى 30.',
 q3:'متى تنفتح المهارات؟',a3:'المهارة الأولى من البداية، والثانية عند مستوى البطل 5، والثالثة عند مستوى 21. المهارة الرابعة (الإمكانات القصوى) عند مستوى 31 وأربع نجوم ولا تحتاج ميداليات.',
 q4:'متى أفضل وقت أصرف فيه الميداليات؟',a4:'اليوم الرابع من مبارزة التحالف (الخميس)، لأن صرف الميداليات فيه يعطي نقاط مبارزة.',
-foot:'إعداد: GRIMR &amp; Abu hima · تحالف AR7 · أرقام الميداليات من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.',
+foot:'إعداد: Abu hima · تحالف AR7 · أرقام الميداليات من بيانات اللاعبين (Top Lords HQ وPacksify، إصدار 1.0.41) وليست رسمية؛ تأكد من شاشة المهارات داخل اللعبة قبل الصرف.',
 doc:'حاسبة ميداليات المهارات Top Lords | Skill Medals Calculator'},
 en:{title:'Skill Medals Calculator',sub:'Top Lords UR heroes · how many medals do your hero\'s skills need?',h_hero:'Hero & skills',l_hero:'Hero',l_stars:'Stars',reset:'Reset',all:'All to ',h_res:'Result',res_lbl:'Medals for this hero',
 tip:'💡 Spend your medals on <b>Alliance Duel Day 4 (Thursday)</b> to earn duel points for them.',skill:'Skill ',cur:'Current',tgt:'Target',none:'0 (none)',
@@ -24,7 +24,7 @@ q1:'How many medals to take a skill from 1 to 30?',a1:'One skill costs 635,300 m
 q2:'What level can I reach with each star count?',a2:'2 stars: level 5. 3 stars: level 10. 4 stars: level 20. 5 stars: level 30.',
 q3:'When do skills unlock?',a3:'Skill 1 from the start, skill 2 at hero level 5, skill 3 at level 21. Skill 4 (Ultimate Potential) needs level 31 and 4 stars and costs no medals.',
 q4:'When is the best time to spend medals?',a4:'Alliance Duel Day 4 (Thursday), because spending medals that day earns duel points.',
-foot:'Made by GRIMR &amp; Abu hima · AR7 alliance · Medal numbers are player-sourced (Top Lords HQ & Packsify, v1.0.41), not official — check the in-game skill screen before spending. English skill names are translations.',
+foot:'Made by Abu hima · AR7 alliance · Medal numbers are player-sourced (Top Lords HQ & Packsify, v1.0.41), not official — check the in-game skill screen before spending. English skill names are translations.',
 doc:'Top Lords Skill Medals Calculator | حاسبة ميداليات المهارات'}};
 
 /* hero: [ar, en, faction, spriteRow, skills(priority order): [type, nameAr, descAr, nameEn, descEn], whyAr, whyEn] */
