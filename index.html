@@ -39,6 +39,8 @@ header .wrap{padding-block:22px 18px;display:flex;gap:16px;align-items:center}
 header h1{font-size:clamp(24px,4.5vw,40px);font-weight:800;color:#6b4206}
 header p{margin:4px 0 0;color:#7a5a2a}
 .medal{width:72px;height:auto;flex:none;filter:drop-shadow(0 3px 4px #0002)}
+.crest{display:flex;flex-direction:column;align-items:center;flex:none;line-height:1}
+.crest b{margin-top:-6px;font-size:20px;font-weight:800;letter-spacing:1px;color:#fff;background:linear-gradient(180deg,#2c4f86,#1f3a66);border:2px solid #e2c27f;border-radius:8px;padding:3px 10px 2px;box-shadow:0 2px 4px #0003;position:relative}
 .ally{display:inline-block;font-weight:800;color:var(--blue);font-size:14px;background:#ffffffb0;border:1px solid #d6b878;border-radius:8px;padding:0 8px;margin-bottom:4px}
 .tt{flex:1}
 .lang{display:flex;border:1px solid #d6b878;border-radius:12px;overflow:hidden;background:#fff;flex:none}
@@ -47,8 +49,8 @@ header p{margin:4px 0 0;color:#7a5a2a}
 @media(max-width:560px){header .wrap{flex-wrap:wrap}.medal{width:54px}}
 </style>
 <header><div class="wrap">
-  <img class="medal" src="ar7-logo.png" alt="AR7 alliance emblem" width="72" height="68">
-  <div class="tt"><span class="ally" lang="en" dir="ltr">[AR7] Arabs</span><h1 data-i="title">حاسبة ميداليات المهارات</h1><p data-i="sub">أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
+  <div class="crest"><img class="medal" src="ar7-logo.png" alt="AR7 alliance emblem" width="72" height="68"><b lang="en">AR7</b></div>
+  <div class="tt"><span class="ally" lang="en" dir="ltr">AR7 · Arabs</span><h1 data-i="title">حاسبة ميداليات المهارات</h1><p data-i="sub">أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
   <div class="lang" role="group" aria-label="Language / اللغة"><button id="L-ar" lang="ar">عربي</button><button id="L-en" lang="en">EN</button></div>
 </div></header>
 
