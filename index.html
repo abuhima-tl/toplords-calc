@@ -8,7 +8,8 @@
 <meta name="keywords" content="Top Lords, توب لوردز, skill medals calculator, حاسبة ميداليات المهارات, hero skills, مهارات الأبطال, UR heroes, Cleopatra, Ragnar, Frederick, كليوباترا, راغنار">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#f6e6c4">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="ar7-logo.png">
 <link rel="canonical" href="https://abuhima-tl.github.io/toplords-calc/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_AR">
@@ -23,7 +24,7 @@
 <style>
 :root{color-scheme:light;--bg:#fbf7ef;--card:#fff;--ink:#22262b;--mute:#66707a;--gold:#b47a12;--line:#e7dcc6;--blue:#2c4f86;--red:#c4472b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg) url(bg-tile.png) repeat;color:var(--ink);font:16px/1.6 Tajawal,Tahoma,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.2;margin:0}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
 button,select{font:inherit}
@@ -37,16 +38,17 @@ header{background:linear-gradient(180deg,#fff6e2,#f6e6c4);border-bottom:3px soli
 header .wrap{padding-block:22px 18px;display:flex;gap:16px;align-items:center}
 header h1{font-size:clamp(24px,4.5vw,40px);font-weight:800;color:#6b4206}
 header p{margin:4px 0 0;color:#7a5a2a}
-.medal{width:60px;height:60px;flex:none}
+.medal{width:72px;height:auto;flex:none;filter:drop-shadow(0 3px 4px #0002)}
+.ally{display:inline-block;font-weight:800;color:var(--blue);font-size:14px;background:#ffffffb0;border:1px solid #d6b878;border-radius:8px;padding:0 8px;margin-bottom:4px}
 .tt{flex:1}
 .lang{display:flex;border:1px solid #d6b878;border-radius:12px;overflow:hidden;background:#fff;flex:none}
 .lang button{min-height:44px;min-width:56px;border:0;background:none;cursor:pointer;font-weight:800;color:#7a5a2a;padding:0 12px}
 .lang button[aria-pressed=true]{background:var(--gold);color:#fff}
-@media(max-width:560px){header .wrap{flex-wrap:wrap}.medal{width:48px;height:48px}}
+@media(max-width:560px){header .wrap{flex-wrap:wrap}.medal{width:54px}}
 </style>
 <header><div class="wrap">
-  <svg class="medal" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 2h10l4 18h-10z" fill="#2c4f86"/><path d="M44 2H34l-4 18h10z" fill="#c4472b"/><circle cx="32" cy="40" r="20" fill="#e5b647" stroke="#9a6a10" stroke-width="3"/><circle cx="32" cy="40" r="13" fill="none" stroke="#9a6a10" stroke-width="2"/><path d="M32 30l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6-6.3 3.6 1.5-7-5.2-4.8 7-.8z" fill="#fff6d8"/></svg>
-  <div class="tt"><h1 data-i="title">حاسبة ميداليات المهارات</h1><p data-i="sub">أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
+  <img class="medal" src="ar7-logo.png" alt="AR7 alliance emblem" width="72" height="68">
+  <div class="tt"><span class="ally" lang="en" dir="ltr">[AR7] Arabs</span><h1 data-i="title">حاسبة ميداليات المهارات</h1><p data-i="sub">أبطال UR في Top Lords · كم ميدالية تحتاج لمهارات بطلك؟</p></div>
   <div class="lang" role="group" aria-label="Language / اللغة"><button id="L-ar" lang="ar">عربي</button><button id="L-en" lang="en">EN</button></div>
 </div></header>
 
@@ -54,7 +56,7 @@ header p{margin:4px 0 0;color:#7a5a2a}
 main{padding-block:20px 10px}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
 @media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card{background:#fffffff2;box-shadow:0 2px 10px #b47a1214;border:1px solid var(--line);border-radius:14px;padding:18px}
 .card h2{font-size:20px;color:var(--gold);margin-bottom:12px}
 label{display:block;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:4px}
 select{width:100%;min-height:44px;padding:8px 10px;border:1px solid #d6c8aa;border-radius:10px;background:#fffdf8;font-size:16px;color:var(--ink)}
